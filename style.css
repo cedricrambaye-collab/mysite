@@ -1,0 +1,272 @@
+header{
+      height: 50px;
+	 background-color:rgb(53, 4, 4) ;
+	 padding-top: 10px;
+	 font-weight: bold;
+}
+.cc-navbar{
+	background-color: rgba(0, 0, 0, 0.55);
+	font-family: 'Merriweather', serif;
+	box-shadow: 1px 1px 3px skyblue;
+	border-top: 5px solid red;
+	border-bottom: 3px solid red;
+	height: 80px;
+	
+}
+.c-navbar{
+	background-color: white;
+	
+	box-shadow: 1px 1px 3px skyblue;
+	height: 80px;
+	
+}
+.cc-navbar .nav-link{
+	border-bottom: 2px solid transparent;
+	transition: padding-bottom .5s ease-in-out, border-color .3s ease;
+}
+.cc-navbar .nav-link:hover{
+	padding-bottom: 20px;
+	border-bottom-color: red;
+}
+.imgs{
+	background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('') center center fixed no-repeat ;
+	background-size: cover;
+	height: 300px;
+	color: white;
+	text-align: center;
+    border-top: 5px solid skyblue;
+	position: relative;
+}
+.imgs .imgs-desc{
+	font-size: 80px;
+	font-weight: 500;
+}
+.imga{
+	background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('img/i5.jpg') center center fixed no-repeat ;
+	background-size: cover;
+	height: 400px;
+	color: white;
+	text-align: center;
+}
+.imga .imga-desc{
+	font-size: 80px;
+	font-weight: 500;
+}
+.imgf{
+	background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('img/i46.jpg') center center fixed no-repeat ;
+	background-size: cover;
+	height: 400px;
+	color: white;
+	text-align: center;
+}
+.imgf .imgf-desc{
+	font-size: 80px;
+	font-weight: 500;
+}
+.imgr{
+	background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('img/i43.jpg') center center fixed no-repeat ;
+	background-size: cover;
+	height: 400px;
+	color: white;
+	text-align: center;
+}
+.imgr .imgr-desc{
+	font-size: 80px;
+	font-weight: 500;
+}
+.sec{
+	margin: 0px 70px;
+}	 	 
+.left{
+	float: left;
+	width: 20%;
+	
+}
+.right{
+	float: right;
+	width: 70%;
+	border : white;
+
+}
+.sec::after{
+	content: "";
+	display: table;
+	clear: both;
+}
+
+.cleft{
+	float: left;
+	width: 50%;
+	margin-left: 100px;
+	margin-top: 30px;
+	text-transform: uppercase;
+}
+.cright{
+	float: right;
+	width: 30%;
+	margin-top: 30px;
+	text-transform: uppercase;
+}
+.dep::after{
+	content: "";
+	display: table;
+	clear: both;
+}
+.image{
+	margin-top: 30px;
+	margin-bottom: 50px;
+}
+.fob{
+	margin-left: 50px;
+}
+
+/* Sidebar responsive */
+.cc-sidebar{
+	position: fixed;
+	left: 0;
+	top: 75px; /* hauteur de l'en-tête */
+	width: 220px;
+	height: calc(100% - 75px);
+	background: #f8f9fa;
+	border-right: 1px solid #ddd;
+	padding-top: 10px;
+	transform: translateX(-240px); /* masquée par défaut sur mobile */
+	transition: transform .25s ease-in-out;
+	z-index: 1040;
+}
+.cc-sidebar.open{
+	transform: translateX(0);
+}
+.cc-sidebar .nav-link{
+	color: #333;
+	padding: 10px 18px;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+.cc-sidebar .nav-link .icon{
+	width: 28px;
+	text-align: center;
+	font-size: 18px;
+}
+.cc-sidebar .nav-link .label{
+	display: inline-block;
+}
+.cc-sidebar .nav-link:hover{
+	background: skyblue;
+	color: #fff;
+}
+.main{
+	transition: margin-left .25s ease-in-out;
+}
+
+/* Toggle bouton (visible sur mobile) */
+.sidebar-toggle{
+	position: absolute;
+	left: 10px;
+	top: 18px;
+	z-index: 1100;
+	border: none;
+	background: transparent;
+	font-size: 24px;
+	display: inline-flex; /* visible par défaut (mobile) */
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	cursor: pointer;
+}
+
+/* Desktop: afficher la sidebar et décaler le contenu */
+@media (min-width: 992px){
+	/* Sur desktop : masquer complètement la sidebar et réinitialiser l'espace du contenu */
+	.cc-sidebar{ display: none !important; transform: translateX(-240px) !important; }
+	.main{ margin-left: 0 !important; }
+	.sidebar-toggle{ display: none !important; }
+}
+
+/* Si on veut réduire la sidebar (classe utilitaire) */
+.cc-sidebar.collapsed{ width: 60px; }
+.cc-sidebar.collapsed .nav-link{ justify-content: center; padding-left: 0; }
+.cc-sidebar.collapsed .nav-link .label{ display: none; }
+
+/* Bouton pour réduire la sidebar sur desktop */
+.cc-sidebar .collapse-btn{
+	position: absolute;
+	right: -18px;
+	top: 10px;
+	background: #fff;
+	border-radius: 50%;
+	width: 36px;
+	height: 36px;
+	border: 1px solid #ddd;
+	display: none;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+}
+@media (min-width: 992px){
+	.cc-sidebar .collapse-btn{ display: flex; }
+	.main.collapsed{ margin-left: 60px; }
+}
+
+/* Styles pour les icônes sociales */
+.social{ margin-top: 12px; }
+.social a{ display: inline-block; margin-right: 12px; }
+.social img{ display: block; width: 36px; height: 36px; }
+.social a:focus{ outline: 2px solid skyblue; outline-offset: 2px; }
+
+/* Styles pour le carrousel */
+.carousel-inner img {
+	height: 500px;
+	object-fit: cover;
+}
+
+/* Styles pour le pied de page */
+.footer-section {
+	background-color: rgb(53, 4, 4);
+	color: white;
+	
+}
+
+.footer-section a {
+	text-decoration: none;
+	transition: color 0.3s ease;
+}
+
+.footer-section a:hover {
+	color: white;
+	text-decoration: underline;
+}
+
+.footer-section hr {
+	background-color: white;
+}
+
+.contact-info p {
+	margin: 10px 0;
+	font-size: 1rem;
+}
+
+/* Styles pour le formulaire */
+.contact-form {
+	background: linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.95)), url('../images/IMG-20260209-WA0020.jpg') center center;
+	background-size: cover;
+	background-attachment: fixed;
+	padding: 30px;
+	border-radius: 10px;
+	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Styles pour la section contact */
+.contact-section {
+	background: linear-gradient(rgba(143, 103, 103, 0.7), rgba(181, 154, 154, 0.7)), url('images/IMG-20260209-WA0020.jpg') center center fixed;
+	background-size: cover;
+	padding: 40px 0;
+	color: white;
+}
+
+
+
+
+
